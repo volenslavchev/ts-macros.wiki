@@ -1,6 +1,4 @@
-# Macro parameters
-
-By default, all parameters are replaced **literally** when the macro is expanding. For examle, if you pass an array literal to a macro, all uses of that parameter will be replaced with the EXACT array literal:
+By default, all parameters are replaced **literally** when the macro is expanding. For example, if you pass an array literal to a macro, all uses of that parameter will be replaced with the EXACT array literal:
 
 ```ts --Macro
 function $loop(arr: Array<number>, cb: (element: number) => void) {
