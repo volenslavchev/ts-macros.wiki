@@ -28,8 +28,7 @@ function $renameClass(newName: string) : EmptyDecorator {
 To copy the class, we can use the `ctx.factory.updateClassDeclaration` method:
 
 ```ts
-ctx.factory.updateClassDeclaration(
-    target,
+ctx.factory.createClassDeclaration(
     target.modifiers?.filter(m => m.kind !== ctx.ts.SyntaxKind.Decorator),
     ctx.factory.createIdentifier(newNameNode.text),
     target.typeParameters,
@@ -44,8 +43,7 @@ It's important to remove the decorators from the declaration so the macro decora
 function $renameClass(newName: string) : EmptyDecorator {
     return $$raw!((ctx, newNameNode: ts.StringLiteral) => {
        const target = ctx.thisMacro.target as ts.ClassDeclaration;
-       return ctx.factory.updateClassDeclaration(
-            target,
+       return ctx.factory.createClassDeclaration(
             target.modifiers?.filter(m => m.kind !== ctx.ts.SyntaxKind.Decorator),
             ctx.factory.createIdentifier(newNameNode.text),
             target.typeParameters,
@@ -81,8 +79,7 @@ Multiple decorators can be applied to a declaration, so let's create another mac
 function $addDebugMethod() : EmptyDecorator {
     return $$raw!((ctx) => {
         const target = ctx.thisMacro.target as ts.ClassDeclaration;
-        return ctx.factory.updateClassDeclaration(
-            target,
+        return ctx.factory.createClassDeclaration(
             target.modifiers?.filter(m => m.kind !== ctx.ts.SyntaxKind.Decorator),
             target.name,
             target.typeParameters,
@@ -140,8 +137,7 @@ To allow flexibility, decorator macros can return **an array of declarations** s
 
 ```ts --Macro
 function copyMethod(ctx: RawContext, original: ts.MethodDeclaration, name?: string, body?: ts.Block): ts.MethodDeclaration {
-    return ctx.factory.updateMethodDeclaration(
-        original,
+    return ctx.factory.createMethodDeclaration(
         original.modifiers?.filter(m => m.kind !== ctx.ts.SyntaxKind.Decorator),
         original.asteriskToken,
         name ? ctx.factory.createIdentifier(name) : original.name,
