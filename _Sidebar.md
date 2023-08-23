@@ -16,3 +16,5 @@
 ## Macro types
 
 [Decorator Macros](./Decorator-Macros)
+
+[Label Macros](./Label-Macros)
