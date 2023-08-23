@@ -1,4 +1,4 @@
-### Macro behaviour
+## Macro behaviour
 
 
 [Expanding Macros](./Expanding-Macros)    
