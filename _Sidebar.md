@@ -12,3 +12,7 @@
 [Chaining Macros](./Chaining-Macros)
 
 [Markers](./Markers)
+
+## Macro types
+
+[Decorator Macros](./Decorator-Macros)
