@@ -1,1 +1,1 @@
-Welcome to the ts-macros wiki!
+Welcome to the official ts-macros documentation!
