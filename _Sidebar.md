@@ -5,8 +5,10 @@
 
 [Macro Parameters](./Macro-Parameters)
 
-[Chaining Macros](./Chaining-Macros)
+[Literals](./Literals)
 
 [Repetitions](./Repetitions)
+
+[Chaining Macros](./Chaining-Macros)
 
 [Markers](./Markers)
