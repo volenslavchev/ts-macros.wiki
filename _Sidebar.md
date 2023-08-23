@@ -6,3 +6,5 @@
 [Macro Parameters](./Macro-Parameters)
 
 [Chaining Macros](./Chaining-Macros)
+
+[Repetitions](./Repetitions)
