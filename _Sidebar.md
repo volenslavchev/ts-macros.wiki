@@ -1,5 +1,6 @@
-#### Macro behaviour
+### Macro behaviour
 
 
-<sub>[Expanding Macros](./Expanding-Macros)</sub>    
-<sub>[Chaining Macros](./Chaining-Macros)</sub>
+[Expanding Macros](./Expanding-Macros)    
+
+[Chaining Macros](./Chaining-Macros)
