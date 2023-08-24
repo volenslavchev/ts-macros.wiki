@@ -1,5 +1,8 @@
-## Macro behaviour
+## Configuration
 
+[Type Resolver](./Type-Resolver-Transformer)
+
+## Macro behavior
 
 [Expanding Macros](./Expanding-Macros)    
 
