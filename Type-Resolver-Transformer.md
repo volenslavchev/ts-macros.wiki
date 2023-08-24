@@ -2,4 +2,4 @@ The type resolver transformer is a [program transformer](https://github.com/nona
 
 Here is an example of a macro that creates a type alias definition, we call the macro and use the type afterwards:
 
-![showcase](https://github.com/GoogleFeud/ts-macros/blob/dev/.github/assets/intro_gif.gif)
+![showcase](https://github.com/GoogleFeud/ts-macros/blob/dev/.github/assets/type_macro.gif)
