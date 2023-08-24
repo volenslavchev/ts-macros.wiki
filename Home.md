@@ -1,1 +1,27 @@
-Welcome to the official ts-macros documentation!
+## Configuration
+
+[Type Resolver](./Type-Resolver-Transformer)
+
+## Macro behavior
+
+[Expanding Macros](./Expanding-Macros)    
+
+[Macro Parameters](./Macro-Parameters)
+
+[Literals](./Literals)
+
+[Repetitions](./Repetitions)
+
+[Chaining Macros](./Chaining-Macros)
+
+[Markers](./Markers)
+
+## Macro types
+
+[Decorator Macros](./Decorator-Macros)
+
+[Label Macros](./Label-Macros)
+
+## Built-ins
+
+[Built-in Macros](./Built‐in-Macros)
