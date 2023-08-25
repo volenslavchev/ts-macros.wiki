@@ -58,34 +58,6 @@ $add!({
 "Google22Feud";
 ```
 
-## String parameters as identifiers
-
-If a **string literal** parameter is used as a class / function / enum declaration, then the parameter name will be repalced with the contents inside the literal.
-
-```ts --Macro
-function $createClasses(values: Array<string>, ...names: Array<string>) {
-    +[[values, names], (val, name) => {
-        class name {
-            static value = val
-        }
-    }]
-}
-```
-```ts --Call
-$createClasses!(["A", "B", "C"], "A", "B", "C")
-```
-```js --Result
-class A {
-}
-A.value = "A";
-class B {
-}
-B.value = "B";
-class C {
-}
-C.value = "C";
-```
-
 ## Spread expression
 
 You can concat array literals with the spread syntax, like you do in regular javascript:
