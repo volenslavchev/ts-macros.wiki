@@ -15,6 +15,7 @@ To use the type resolver transformer with ts-patch, you have to specify it inste
       { "transform": "ts-macros/dist/type-resolve", "transformProgram": true }
     ]
 ```
+**You also must set the `module` setting in your `tsconfig.json` file to `commonjs`**
 
 Now you won't get errors from `tsc` or `tspc` if you try to use types created by macros in your code, however, it's not that useful if your editor isn't aware of the created types.
 
