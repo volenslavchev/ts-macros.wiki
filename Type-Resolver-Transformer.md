@@ -41,7 +41,7 @@ If you decide to use the transformer in your editor, you will:
 
 ## Limitations
 
-- You will receive intellisense only on **globally** defined variable declarations.
+- You will receive intellisense only on **globally** defined class, function, and variable declarations.
 - Macro chaining autocomplete works only on macros' whose first parameter is a `string`, `number`, `Array`, `boolean`, or a union of the aforementioned types.
 
 ## Early development
