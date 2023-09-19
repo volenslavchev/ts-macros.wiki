@@ -1,6 +1,6 @@
 # Chaining macros
 
-Let's create a simple macro which takes any possible value and compares it with other values of the same type:
+Let's create a simple macro that takes any possible value and compares it with other values of the same type:
 
 ```ts
 function $contains<T>(value: T, ...possible: Array<T>) {
@@ -8,7 +8,7 @@ function $contains<T>(value: T, ...possible: Array<T>) {
 }
 ```
 
-We can call the above macro like a normal funcion, except with an exclamation mark (`!`) after it's name:
+We can call the above macro like a normal function, except with an exclamation mark (`!`) after its name:
 
 ```ts
 const searchItem = "google";
@@ -34,7 +34,7 @@ declare global {
 }
 ```
 
-Now if we run the code above in the [playground](https://googlefeud.github.io/ts-macros?code=KYDwDg9gTgLgBAbwL4G4BQaAmwDGAbAQymDgHM8IAjAvRNOBuASwDsZgoAzAnEgZRhRWpOozFwAJDghsCrAM4AKAHSrI8+U0p5gALjgBBKFAIBPADzzBwgHwBKOPsoQIOgi3Rikab2k4BXFhwYJhlJaVkFcwAVG0UANxp-PThogBo4VWV1TW0UoxMLWIcEekZiGH8oFjgAagBtACIAH2bGjPqcrR0AXQzFJnYAW31ohwBeGzhEvGS4cYXmYZ70XwirOHlgIhwACwBJYfm4RtIXcmBG9C2dg+HlKRkYORZ5AEJFRo4Ad1Z2k5gpEadhQQA) we aren't going to get any errors and the code will transpile correctly!
+Now if we run the code above in the [playground](https://googlefeud.github.io/ts-macros/?code=FAMwrgdgxgLglgewgAgCRSTAhnCBnAHgBUA+ACgDcsAbMAUwC5kiAaZAOk4AcE884ARtUbIAggCdxWAJ7ESASmQBvYMjXJxdGGHEoA1AG0ARAB8TRtgZ59BwgLpsycGHQC2TIooC8JZFVp0yF7ByM5udgDcwAC+wMAY+DDIeHRY4lAAFgCSLq5ByEYA5ggIhcJGUcApaZk5buzomDj4AIRkRnTiAO64FgUwhUbyEUA) we aren't going to get any errors and the code will transpile correctly!
 
 ## Transparent types
 
