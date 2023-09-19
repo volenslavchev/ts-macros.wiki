@@ -24,7 +24,7 @@ searchItem.$contains!("erwin", "tg");
 
 If we try to transpile this code, typescript is going to give us a `TypeError` - `$contains` is not a member of type `String`. When you're calling the macro like a normal function, typescript and the transformer are able to trace it to it's definition thanks to it's `symbol`. They're internally connected, so the transpiler is always going to be able to find the macro.
 
-When we try to chain a macro to a value, neither the transpiler or the transformer are able to trace back the identifier `$contains` to a function definiton. The transformer fixes this by going through each macro it knows with the name `$contains` and checking if the types of the parameters of the macro match the types of the passed arguments. To fix the typescript error we can either put a `//@ts-expect-error` comment above the macro call or modify the `String` type via ambient declarations:
+When we try to chain a macro to a value, neither the transpiler nor the transformer are able to trace back the identifier `$contains` to a function definition. The transformer fixes this by going through each macro it knows with the name `$contains` and checking if the types of the parameters of the macro match the types of the passed arguments. To fix the typescript error we can either put a `//@ts-expect-error` comment above the macro call or modify the `String` type via ambient declarations:
 
 ```ts
 declare global {
@@ -34,18 +34,18 @@ declare global {
 }
 ```
 
-Now if we run the code above in the [playground](https://googlefeud.github.io/ts-macros/playground/?code=KYDwDg9gTgLgBAbwL4G4BQaAmwDGAbAQymDgHM8IAjAvRNOBuASwDsZgoAzAnEgZRhRWpOozFwAJDghsCrAM4AKAHSrI8+U0p5gALjgBBKFAIBPADzzBwgHwBKOPsoQIOgi3Rikab2k4BXFhwYJhlJaVkFcwAVG0UANxp-PThogBo4VWV1TW0UoxMLWIcEekZiGH8oFjgAagBtACIAH2bGjPqcrR0AXQzFJnYAW31ohwBeGzhEvGS4cYXmYZ70XwirOHlgIhwACwBJYfm4RtIXcmBG9C2dg+HlKRkYORZ5AEJFRo4Ad1Z2k5gpEadhQQA) we aren't going to get any errors and the code will transpile correctly!
+Now if we run the code above in the [playground](https://googlefeud.github.io/ts-macros?code=KYDwDg9gTgLgBAbwL4G4BQaAmwDGAbAQymDgHM8IAjAvRNOBuASwDsZgoAzAnEgZRhRWpOozFwAJDghsCrAM4AKAHSrI8+U0p5gALjgBBKFAIBPADzzBwgHwBKOPsoQIOgi3Rikab2k4BXFhwYJhlJaVkFcwAVG0UANxp-PThogBo4VWV1TW0UoxMLWIcEekZiGH8oFjgAagBtACIAH2bGjPqcrR0AXQzFJnYAW31ohwBeGzhEvGS4cYXmYZ70XwirOHlgIhwACwBJYfm4RtIXcmBG9C2dg+HlKRkYORZ5AEJFRo4Ad1Z2k5gpEadhQQA) we aren't going to get any errors and the code will transpile correctly!
 
 ## Transparent types
 
-On paper this sounds like a nice quality of life feature, but you can use it for something quite powerful - transparent types. You are able to completely hide away a data source behind a type which in reality doesn't represent anything, and use macros to access the data source. Below are some ideas on how these transparent types could be used.
+On paper, this sounds like a nice quality-of-life feature, but you can use it for something quite powerful - transparent types. You are able to completely hide away a data source behind a type that in reality doesn't represent anything, and use macros to access the data source. Below are some ideas on how these transparent types could be used.
 
 ### Vector type
 
-A a `Vector` type which in reality is just an array with two elements inside of it (`[x, y]`):
+A `Vector` type which in reality is just an array with two elements inside of it (`[x, y]`):
 
 ```ts --Macros
-// This represent s our data source - the array.
+// This represents our data source - the array.
 interface Vector {
     $x(): number;
     $y(): number;
@@ -60,7 +60,7 @@ namespace Vector {
         return [0, 0] as unknown as Vector;
     }
 
-    // Macro which transforms the transparent type to the real type
+    // Macro which transforms the transparent type into the real type
     export function $data(v: Vector) : [number, number] {
         return v as unknown as [number, number];
     }
@@ -90,9 +90,9 @@ console.log(myVector[0], myVector[1]);
 
 ### Iterator type
 
-An iterator transparent type which allows us to use chaining for methods like `$map` and `$filter`, which expand to a single for loop when the iterator is collected with `$collect`. Here the `Iter` type isn't actually going to be used as a value in the code, instead it's just going to get passed to the `$map`, `$filter` and `$collect` macros.
+An iterator transparent type that allows us to use chaining for methods like `$map` and `$filter`, which expand to a single for loop when the iterator is collected with `$collect`. Here the `Iter` type isn't actually going to be used as a value in the code, instead, it's just going to get passed to the `$map`, `$filter`, and `$collect` macros.
 
-`$next` is not actually a macro but an arrow function which is going to contain all the code inside the for loop. `$map` and `$filter` modify this arrow function by adding their own logic inside of it after the old body of the function, and the `$collect` macro inlines the body function in the for loop.
+`$next` is not actually a macro but an arrow function that is going to contain all the code inside the for loop. `$map` and `$filter` modify this arrow function by adding their own logic inside of it after the old body of the function, and the `$collect` macro inlines the body function in the for loop.
 
 ```ts --Macros
 interface Iter<T> {
