@@ -2,13 +2,13 @@
 
 ## Expanding macros
 
-Every macro **expands** into the code that it contains. How it'll expand depends entirely on how the macro is used. Javascript has 3 main constructs: `Expression`, `ExpressionStatement` and `Statement`. Since macro calls are plain function calls, macros can never be used as a statement.
+Every macro **expands** into the code that it contains. How it'll expand depends entirely on how the macro is used. Javascript has 3 main constructs: `Expression`, `ExpressionStatement`, and `Statement`. Since macro calls are plain function calls, macros can never be used as a statement.
 
 > Expanded macros are **always** hygienic!
 
 ### ExpressionStatement
 
-If a macro is an `ExpressionStatement`, then it's going to be "flattened" - the macro call will literally be replaced by the macro body, but all the new declared variables will have their names changed to a unique name.
+If a macro is an `ExpressionStatement`, then it's going to be "flattened" - the macro call will literally be replaced by the macro body, but all the newly declared variables will have their names changed to a unique name.
 
 ```ts --Macro
 function $map<T, R>(arr: Array<T>, cb: (el: T) => R) : Array<R> {
@@ -32,11 +32,11 @@ for (let i_1 = 0; i_1 < array_1.length; i_1++) {
 array_1;
 ```
 
-You may have noticed that the return statement got omitted from the final result. `return` will be removed **only** if the macro is ran in the global scope. Anywhere else and `return` will be there.
+You may have noticed that the return statement got omitted from the final result. `return` will be removed **only** if the macro is running in the global scope. Anywhere else and `return` will be there.
 
 ### Expression
 
-Expanding inside an expression can do two different things depending on the what the macro expands to.
+Expanding inside an expression can do two different things depending on what the macro expands to.
 
 #### Single expression
 
@@ -60,7 +60,7 @@ const newSize = (arr.push(1), arr.push(2), arr.push(3));
 
 #### Multiple expressions
 
-If the macro expands to multiple expressions, or has a statement inside it's body, then the body is wrapped inside an IIFE (Immediately Invoked function expression) and the last expression gets returned automatically.
+If the macro expands to multiple expressions or has a statement inside it's body, then the body is wrapped inside an IIFE (Immediately Invoked function expression) and the last expression gets returned automatically.
 
 ```ts --Macro
 function $push(array: Array<number>, ...nums: Array<number>) : number {
@@ -82,7 +82,7 @@ const newSize = (() => {
 
 ##### Escaping the IIFE
 
-If you want part of the code to be ran **outside** of the IIFE (for example you want to `return`, or `yield`, etc.) you can use the [[$$escape]] built-in macro. For example, here's a fully working macro which expands to a completely normal if statement, but it can be used as an expression:
+If you want part of the code to be run **outside** of the IIFE (for example you want to `return`, or `yield`, etc.) you can use the [[$$escape]] built-in macro. For example, here's a fully working macro that expands to a completely normal if statement, but it can be used as an expression:
 
 ```ts --Macro
 function $if<T>(comparison: any, then: () => T, _else?: () => T) {
