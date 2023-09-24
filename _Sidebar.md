@@ -2,6 +2,8 @@
 
 [Type Resolver](./Type-Resolver-Transformer)
 
+[CLI Usage](./CLI-usage)
+
 ## Macro behavior
 
 [Expanding Macros](./Expanding-Macros)    
