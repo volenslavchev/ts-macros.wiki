@@ -433,3 +433,60 @@ const fn = $$replaceIdentifiers!((arr: number[]) => {
   }
 };
 ```
+
+## $$typeMetadata
+
+Collects information about the provided type. Example
+
+```ts
+interface MyType {
+    propA: number,
+    propB: string,
+    /**
+     * @readonly
+     * @default true
+     */
+    propC: boolean,
+    someFn(paramA: number, paramB?: string) : number;
+}
+
+$$typeMetadata!<MyType>(true, true)
+```
+```ts
+{
+    name: "MyType", 
+    properties: [{
+        name: "propA", 
+        tags: {}, 
+        type: "number", 
+        optional: false
+      }, {
+        name: "propB", 
+        tags: {}, 
+        type: "string", 
+        optional: false
+      }, {
+        name: "propC", 
+        tags: {
+          readonly: true, 
+          default: "true"
+        }, 
+        type: "boolean", 
+        optional: false
+      }], 
+    methods: [{
+        name: "someFn", 
+        tags: {}, 
+        parameters: [{
+            name: "paramA", 
+            type: "number", 
+            optional: false
+          }, {
+            name: "paramB", 
+            type: "string", 
+            optional: false
+          }], 
+        returnType: "number"
+      }]
+  }
+```
