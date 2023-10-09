@@ -1,4 +1,6 @@
-These are just examples, they're meant to inspire others and show how macros can come in handy in typescript. They can definitely be expanded into something even more useful and robust!
+These are examples meant to inspire others and show how macros can come in handy in typescript. They can definitely be expanded into something even more useful and robust.
+
+If you want to add an example, feel free to create a PR!
 
 ### CLI Argument Parser
 
