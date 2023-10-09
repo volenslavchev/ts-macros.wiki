@@ -1,8 +1,6 @@
-## Configuration
+## Examples
 
-[Type Resolver](./Type-Resolver-Transformer)
-
-[CLI Usage](./CLI-usage)
+[Practical Examples](./Practical-Macro-Examples)
 
 ## Macro behavior
 
@@ -27,3 +25,9 @@
 ## Built-ins
 
 [Built-in Macros](./Built‐in-Macros)
+
+## Configuration
+
+[Type Resolver](./Type-Resolver-Transformer)
+
+[CLI Usage](./CLI-usage)
