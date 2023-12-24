@@ -1,4 +1,6 @@
-Literals in ts-macros are **very** powerful. When you use literals in macros, ts-macros is able to completely remove those literals and give you the final result, as if it's running the typescript code (but it's not!). For example, adding two numeric literals:
+When expanding a macro's body, the ts-macros transformer knows which values are literals (strings, numbers, arrays, objects, etc.), and so it can **reduce** the expanded code in some ways.
+
+In the example below, we know that `numA` is 5 and `numB` is 10, so instead of expanding the code to `5 + 10`, we directly expand it to the produced value, which is `15`.
 
 ```ts --Macro
 function $add(numA: number, numB: number) : number {
@@ -11,8 +13,6 @@ $add!(5, 10);
 ```ts --Result
 15
 ```
-
-This works for almost all binary and unary operators.
 
 ## Logic
 
