@@ -8,7 +8,7 @@
 
 [Macro Parameters](./Macro-Parameters)
 
-[Literal Reduction](./Literals)
+[Literal Reduction](./Literal-Reduction)
 
 [Repetitions](./Repetitions)
 
